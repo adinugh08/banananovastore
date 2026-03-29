@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promo Rahasia Terbatas</title>
+    <!-- Font Awesome untuk Ikon Sosmed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1a1a; /* Tema Gelap agar Terkesan Eksklusif */
+            color: white;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0;
+        }
+        .container {
+            background: #252525;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 90%; max-width: 400px;
+            user-select: none; /* Mencegah Copy Paste */
+        }
+        input {
+            width: 80%; padding: 12px; margin: 20px 0;
+            border: 2px solid #444; border-radius: 8px;
+            background: #333; color: white; text-align: center; font-size: 18px;
+        }
+        button.btn-cek {
+            background: linear-gradient(45deg, #ff0050, #00f2ea);
+            color: white; border: none; padding: 12px 30px;
+            border-radius: 25px; cursor: pointer; font-weight: bold; width: 100%;
+        }
+        #hasil { margin-top: 20px; display: none; }
+        .promo-box {
+            background: #2ecc71; color: #000; padding: 15px;
+            border-radius: 10px; font-weight: bold; margin-bottom: 15px;
+        }
+        .prosedur {
+            text-align: left; background: #333; padding: 15px;
+            border-radius: 10px; font-size: 14px; line-height: 1.6;
+        }
+        .sosmed-icons { margin-top: 20px; }
+        .sosmed-icons a { color: white; margin: 0 10px; font-size: 24px; text-decoration: none; }
+        .back-link { margin-top: 20px; display: block; color: #888; text-decoration: none; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="form-input">
+        <h2>🔒 Kode Rahasia</h2>
+        <p>Masukkan kode untuk melihat promo eksklusif Anda.</p>
+        <input type="text" id="kodeInput" placeholder="Contoh: RAHASIA2024">
+        <button class="btn-cek" onclick="cekKode()">Buka Promo</button>
+    </div>
+
+    <!-- Bagian Hasil & Prosedur -->
+    <div id="hasil">
+        <div class="promo-box">
+            🎉 SELAMAT ANDA MENDAPTKAN PROMO GRATIS 1 BANANANOVA 100 GRAM
+        </div>
+        
+        <div class="prosedur">
+            <strong>📋 Prosedur Klaim:</strong><br>
+            Pembeli online<br>
+            1. 📸 <strong>Screenshot</strong> halaman ini sebagai bukti.<br>
+            2. 📱 chat no admin 081575814771<br>
+            3. 📩 kirim bukti dan chat dengan format nama , nama akun, tanggal beli snack.<br>
+            4. ⏳ Tunggu admin verifikasi (Max 1x24 Jam).<br>
+            Pembeli ofline<br>
+            1. 📸 <strong>Screenshot</strong> halaman ini sebagai bukti.<br>
+            2. 📱 chat no admin 082227183035<br>
+            3. 📩 kirim bukti dan chat dengan format nama , foto bungkus, tanggal beli snack.<br>
+            note : <strong>KODE HANYA BISA UNTUK SEKALI PAKAI APABILA ANDA SUDAH KELUAR DARI WEBSITE KODE TIDAK BISA DIGUNAKAN</strong><br>
+            <strong>SEGERA SCREENSHOT UNTUK MENGAMANKAN PROMO!!!</strong>       
+            <em style="font-size: 11px; color: #bbb;">*Satu perangkat hanya bisa klaim 1x.</em>
+        </div>
+
+        <div class="sosmed-icons">
+            <a href="https://instagram.com/banova.id" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@banananova.id" target="_blank"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-link" onclick="window.history.back()">← Kembali ke halaman sebelumnya</a>
+</div>
+
+<script>
+    function cekKode() {
+        const kodeBenar = "PROMOOKE"; // Ganti kode rahasia di sini
+        const inputan = document.getElementById("kodeInput").value.toUpperCase();
+        const displayHasil = document.getElementById("hasil");
+        const displayForm = document.getElementById("form-input");
+
+        // Cek apakah sudah pernah klaim sebelumnya di perangkat ini
+        if (localStorage.getItem("promoTerpakai")) {
+            alert("Maaf, perangkat ini sudah pernah menggunakan kode promo.");
+            return;
+        }
+
+        if (inputan === kodeBenar) {
+            displayForm.style.display = "none";
+            displayHasil.style.display = "block";
+            
+            // Tandai perangkat agar tidak bisa klaim lagi
+            localStorage.setItem("promoTerpakai", "true");
+        } else {
+            alert("Kode Salah! Anda belum beruntung.");
+        }
+    }
+</script>
+
+</body>
+</html>
