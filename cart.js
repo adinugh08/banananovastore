@@ -54,7 +54,7 @@ function toggleCart() {
 function checkout() {
     if (cart.length === 0) return alert("Keranjang masih kosong!");
     
-    let pesan = "Halo Earth Store, saya ingin memesan:\n";
+    let pesan = "Halo Banananova Store, saya ingin memesan:\n";
     cart.forEach(item => pesan += "- " + item.name + " (Rp " + item.price.toLocaleString() + ")\n");
     
     const waLink = "https://wa.me/6282227183035?text=" + encodeURIComponent(pesan);
